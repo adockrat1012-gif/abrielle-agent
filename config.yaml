@@ -1,0 +1,25 @@
+# ---- Abrielle social media agent settings ----
+brand:
+  name: "Abrielle"
+  website: "https://www.abrielle.co.za"
+  whatsapp: "064 945 7712"        # buying and business questions are sent here
+
+schedule:
+  start_date: 2026-12-31          # first posting day
+  every_n_days: 2                 # 2 = every second day, 1 = daily. Photo posts and reels take turns.
+  post_on_holidays: true          # also post on the day itself for holidays and cat days
+  extra_dates: []                 # extra one-off posting days, e.g. [2027-02-14]
+
+photos:
+  # Our own Siberians (photos/) always lead. Pixabay is an extra, only with a PIXABAY_API_KEY secret.
+  pixabay_per_post: 1             # how many of the 2 photos may come from Pixabay (0 = never)
+  pixabay_clips: true             # free Siberian clips for reel days without a video from us
+
+videos:
+  # The private Google Drive folder where the family drops clips and photos.
+  drive_folder_id: "1CnIJJn47-k_7j12Uke8ySva7SbRC8xaw"
+
+accounts:                         # Composio connections. NEVER use any other account.
+  instagram: instagram_asana-vigil     # @abriellecattery
+  facebook: facebook_artel-slich
+  facebook_page_id: "1595979960730258" # Page "Abrielle"
