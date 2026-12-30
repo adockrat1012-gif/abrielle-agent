@@ -2,38 +2,26 @@
   "date": "2026-12-31",
   "topic": "new_years_eve",
   "season": "summer",
-  "tag": "New Year's Eve",
+  "tag": "",
   "headline": [
-    "A quiet",
-    "New Year's Eve."
+    "Midnight?",
+    "In bed by eight."
   ],
-  "tips": [
-    [
-      "Make a cosy den",
-      "A small dark spot with their blanket."
-    ],
-    [
-      "Check the microchip",
-      "Make sure your number is up to date."
-    ],
-    [
-      "Stay relaxed",
-      "They take their cue from you."
-    ]
-  ],
-  "opener": "We are counting down to midnight. Our cats would prefer a completely normal evening, please.",
-  "question": "Tag a friend who needs to see this 🐾",
+  "tips": [],
+  "opener": "Our New Year's Eve plans: snacks, a soft bed and pretending the fireworks are not happening.\n\n🐾 Fireworks near you tonight? Keep cats indoors, close the windows and give them a cosy place to hide.\n🐾 Check that your phone number on their microchip is up to date.",
+  "question": "Is your cat a party animal or in bed by eight? Tell us below 👇",
   "cta": "With love from our family of paws 💕",
   "photo_groups": [
     "adult",
     "big"
   ],
   "cat": null,
-  "caption": "We are counting down to midnight. Our cats would prefer a completely normal evening, please.\n\n✨ Make a cosy den. A small dark spot with their blanket.\n✨ Check the microchip. Make sure your number is up to date.\n✨ Stay relaxed. They take their cue from you.\n\nTag a friend who needs to see this 🐾\nWith love from our family of paws 💕\n\n#AbrielleCattery #SiberianCat #NewYearsEve #CatSafety #SouthAfrica #Pretoria #CuteCats #FluffyCats #CatMom #SiberianCatsOfInstagram #CatsOfSouthAfrica",
+  "caption": "Our New Year's Eve plans: snacks, a soft bed and pretending the fireworks are not happening.\n\n🐾 Fireworks near you tonight? Keep cats indoors, close the windows and give them a cosy place to hide.\n🐾 Check that your phone number on their microchip is up to date.\n\nIs your cat a party animal or in bed by eight? Tell us below 👇\nWith love from our family of paws 💕\n\n#AbrielleCattery #SiberianCat #NewYearsEve #SiberianKitten #CatSafety #FluffyCats #CatLoversSouthAfrica #CatsOfSouthAfrica #SiberianCatsOfInstagram #CatParents",
   "photos": {
-    "feed": "adult/abrielle-cat-photo-2.jpg",
-    "story": "adult/abrielle-cat-photo-1.jpg"
+    "feed": "play/img_4434.jpg",
+    "story": "play/img_4434.jpg"
   },
   "credits": [],
-  "kind": "post"
+  "kind": "post",
+  "prepared": true
 }
