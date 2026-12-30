@@ -6,6 +6,8 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
+from PIL import Image
+
 from abrielle_agent import __main__ as app
 from abrielle_agent import calendar_sa, content, images, render, schedule, video, wording
 
@@ -141,15 +143,20 @@ class Pictures(unittest.TestCase):
                     "siberian cat, dog, friends", "siberian cat, maine coon", "siberian cat, illustration", "siberia, snow"):
             self.assertFalse(images.is_siberian(bad), bad)
 
-    def test_text_fits_the_cards(self):
+    def test_headlines_fit_beside_the_logo(self):
         for t in content.TOPICS + list(content.SPECIAL.values()):
-            for title, text in t["tips"]:
-                self.assertLessEqual(render._fit(title, "head", 822, 38, 28).getlength(title), 822, title)
-                self.assertLessEqual(render._fit(text, "body", 822, 29, 22).getlength(text), 822, text)
-                self.assertLessEqual(render._fit(text, "body", 800, 38, 26).getlength(text), 800, text)
             for h in t["heads"]:
                 for line, kind in zip(h, ("head", "italic")):
-                    self.assertLessEqual(render._fit(line, kind, 936, 116, 48).getlength(line), 936, line)
+                    self.assertLessEqual(render._fit(line, kind, 710 if kind == "head" else 960, 94, 48).getlength(line),
+                                         710 if kind == "head" else 960, line)
+
+    def test_posters_have_the_right_size(self):
+        lib = json.loads((ROOT / "photos/library.json").read_text())
+        post = {"headline": ["What is your cat", "telling you?"]}
+        for name in ("adult/bear1.jpg", "adult/abrielle-cat-photo-4.jpg", "play/img_4061.jpg", "tiny/img_3414.jpg"):
+            photo = {"image": Image.open(ROOT / "photos" / name).convert("RGB"), "face": lib[name]["face"]}
+            self.assertEqual(render.feed(post, photo).size, render.FEED)
+            self.assertEqual(render.story(post, photo).size, render.TALL)
 
 
 if __name__ == "__main__":

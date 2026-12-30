@@ -1141,47 +1141,11 @@
    0.309
   ]
  },
- "big/sent-001.jpg": {
-  "group": "big",
-  "face": [
-   0.6,
-   0.46,
-   0.17
-  ],
-  "new": true
- },
- "big/sent-002.jpg": {
-  "group": "big",
-  "face": [
-   0.4,
-   0.62,
-   0.2
-  ],
-  "new": true
- },
- "big/sent-003.jpg": {
-  "group": "big",
-  "face": [
-   0.8,
-   0.67,
-   0.28
-  ],
-  "new": true
- },
  "big/sent-004.jpg": {
   "group": "big",
   "face": [
    0.63,
    0.47,
-   0.3
-  ],
-  "new": true
- },
- "big/sent-005.jpg": {
-  "group": "big",
-  "face": [
-   0.5,
-   0.62,
    0.3
   ],
   "new": true
