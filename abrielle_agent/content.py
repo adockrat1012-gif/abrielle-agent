@@ -403,17 +403,20 @@ TOPICS = [
        ("Tail for days", "Full, soft and always up.")],
       cat="Sheez", tags=["#ShowCat", "#SilverCat"], cta="soft"),
 
-    # ---- Families outside South Africa. Never promise a country, a date or a flight: people ask us first.
+    # ---- Families outside South Africa. We send kittens abroad and help arrange the travel (owner, 30 Dec 2026).
+    # Never promise a date, a cost or a travel age: import rules differ per country.
     T("abroad_dream", "Families abroad",
       [("A Siberian", "without borders."), ("Far away,", "close to our hearts."), ("Dreaming of us", "from overseas?")],
       ["Do you live outside South Africa and dream of a Siberian? Come and say hello.",
        "Love for this breed does not stop at a border.",
-       "Our application form has a place for families outside South Africa too."],
+       "Our application form has a place for families outside South Africa too.",
+       "Yes, our kittens can join families in other countries, and we help with the travel plans."],
       [("Tell us your country", "The rules are different for every destination."),
        ("Start early", "Good plans for a kitten take months, not weeks."),
        ("Meet us on video", "See the cats and ask us everything."),
        ("Papers matter", "Our kittens are registered and come with a pedigree."),
-       ("Big enough to go", "Our kittens leave home from 16 weeks."),
+       ("We help with travel", "You do not have to work it all out alone."),
+       ("Old enough to fly", "The travel age depends on your country's rules."),
        ("Ask us anything", "We will tell you honestly what is possible.")],
       photos=["big", "adult"], tags=["#SiberianCatWorld", "#CatsOfTheWorld", "#SiberianKittens"], cta="abroad"),
     T("abroad_rules", "Families abroad",
@@ -441,7 +444,7 @@ TOPICS = [
        ("Expect questions back", "A caring breeder wants to know you too.")],
       photos=["big", "play"], tags=["#EthicalBreeder", "#SiberianCatWorld", "#CatBreeder"], cta="abroad"),
 
-    # ---- The cat shop. South Africa only.
+    # ---- The cat shop. For cat owners in South Africa only, not for resellers.
     T("shop_starter", "From our shop",
       [("New kitten?", "Shopping list."), ("Ready for", "tiny paws."), ("Before they", "come home.")],
       ["Everything a new kitten needs in the first week, from people who raise them.",
@@ -454,6 +457,30 @@ TOPICS = [
        ("A soft brush", "Good grooming habits start young."),
        ("A wand toy", "Ten minutes of play, then a long nap.")],
       photos=KITTENS, tags=["#NewKitten", "#CatShop", "#CatShopSouthAfrica"], cta="shop"),
+    T("shop_litter", "From our shop",
+      [("The litter corner,", "sorted."), ("Fresh litter,", "happy cat."), ("Royal throne,", "clean please.")],
+      ["Nobody posts about the litter box. Every cat parent thinks about it daily.",
+       "A big cat needs a big box, and good litter to go in it.",
+       "Setting up a litter corner? Here is what matters to the one using it."],
+      [("A roomy litter box", "Big enough for a Siberian to turn around."),
+       ("Litter they like", "Soft on the paws and not perfumed."),
+       ("Fill it deep enough", "Digging is half the fun."),
+       ("A scoop that lives there", "You will use it more often."),
+       ("Change brands slowly", "Mix a little new litter into the old."),
+       ("Wash the box", "Warm water and mild soap do the job.")],
+      photos=GROWN + ["play"], tags=["#CatLitter", "#LitterBox", "#CatShopSouthAfrica"], cta="shop"),
+    T("shop_carrier", "From our shop",
+      [("The carry box", "is not the enemy."), ("Ready to go,", "calm and cosy."), ("Vet day?", "Pack the cat.")],
+      ["If your cat vanishes when the carry box appears, this is for you.",
+       "A good carry box should feel like a bedroom, not a trap.",
+       "Every cat needs a safe way to travel, even if it is only to the vet."],
+      [("Leave it open at home", "Let it be a bed on normal days."),
+       ("Room to turn around", "They should stand and lie down easily."),
+       ("Add a blanket", "One that smells like home."),
+       ("Treats inside", "Good things happen in the box."),
+       ("Buckle it in", "A carry box on the back seat needs a belt."),
+       ("Practise short trips", "Around the block and home for a snack.")],
+      photos=GROWN + ["play"], tags=["#CatCarrier", "#CatTravel", "#CatShopSouthAfrica"], cta="shop"),
     T("shop_groom", "From our shop",
       [("The Siberian", "grooming kit."), ("Tools for", "serious fluff."), ("What is in", "our brush box?")],
       ["People ask which tools we use on all this fluff. Here is the short list.",
@@ -491,6 +518,9 @@ TOPICS = [
        ("Ask your vet", "Especially for kittens and cats with a condition.")],
       tags=["#HalaalCatFood", "#CatFood", "#CatFoodSouthAfrica"], cta="food"),
 ]
+
+# Among topics never posted before, these go first (the products the owner wants to push).
+PUSH_FIRST = {"shop_litter", "shop_carrier"}
 
 SPECIAL = {
     "new_years_eve": T("new_years_eve", "New Year's Eve",
@@ -701,9 +731,9 @@ def _topic(d: date, used):
     # posts is avoided so tips, facts, kittens and "meet the family" alternate.
     recent = used["recent_tags"][-2:]
     order = wording.rng(d.year, "order")
-    keyed = [(used["topic_last"].get(t["id"], ""), t["tag"] in recent, order.random(), i) for i, t in enumerate(options)]
+    keyed = [(used["topic_last"].get(t["id"], ""), t["tag"] in recent, t["id"] not in PUSH_FIRST, order.random(), i) for i, t in enumerate(options)]
     fresh = [k for k in keyed if not k[1]] or keyed
-    return options[min(fresh)[3]]
+    return options[min(fresh)[-1]]
 
 
 def build_post(d: date, history=None):
